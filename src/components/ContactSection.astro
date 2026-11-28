@@ -155,19 +155,36 @@ const { t } = Astro.props;
                 />
               </div>
               <div>
-                <label for="inq-service" class="block text-xs font-semibold tracking-wider uppercase text-[var(--ink-muted)]">
-                  <span data-i18n="contact.serviceLabel">{t.serviceLabel}</span>
+                <label for="inq-whatsapp" class="block text-xs font-semibold tracking-wider uppercase text-[var(--ink-muted)]">
+                  <span data-i18n="contact.whatsappLabel">{t.whatsappLabel}</span> *
                 </label>
-                <select
-                  id="inq-service"
-                  name="service"
-                  class="mt-2 w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
-                >
-                  {t.serviceOptions.map((opt) => (
-                    <option value={opt}>{opt}</option>
-                  ))}
-                </select>
+                <input
+                  id="inq-whatsapp"
+                  name="whatsapp"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  required
+                  data-i18n-placeholder="contact.whatsappPlaceholder"
+                  placeholder={t.whatsappPlaceholder}
+                  class="mt-2 w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+                />
               </div>
+            </div>
+
+            <div>
+              <label for="inq-service" class="block text-xs font-semibold tracking-wider uppercase text-[var(--ink-muted)]">
+                <span data-i18n="contact.serviceLabel">{t.serviceLabel}</span>
+              </label>
+              <select
+                id="inq-service"
+                name="service"
+                class="mt-2 w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              >
+                {t.serviceOptions.map((opt) => (
+                  <option value={opt}>{opt}</option>
+                ))}
+              </select>
             </div>
 
             <div>
@@ -320,10 +337,11 @@ const { t } = Astro.props;
         const name = String(data.get('name') || '').trim();
         const company = String(data.get('company') || '').trim();
         const email = String(data.get('email') || '').trim();
+        const whatsapp = String(data.get('whatsapp') || '').trim();
         const service = String(data.get('service') || '').trim();
         const message = String(data.get('message') || '').trim();
 
-        if (!name || !email || !message) return;
+        if (!name || !email || !whatsapp || !message) return;
 
         const isEn = document.documentElement.lang === 'en';
         if (submitBtn) submitBtn.disabled = true;
@@ -340,6 +358,7 @@ const { t } = Astro.props;
               name,
               company: company || '-',
               email,
+              whatsapp,
               service,
               message,
             }),

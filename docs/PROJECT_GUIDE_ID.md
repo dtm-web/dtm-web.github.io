@@ -52,3 +52,5 @@ Dokumen ini mencatat riwayat pengerjaan, penambahan fitur, dan pembaruan aturan 
 | ardana.wirasakti | 2026-11-28 | 08:32 WIB | Audit dan penyempurnaan menyeluruh copywriting Bahasa Indonesia di seluruh project (`translations.ts` & `HeroSection.astro`), menghilangkan istilah terjemahan kaku seperti *"Kirim Ringkasan Proyek"* dan *"Mid-2020"* menjadi Bahasa Indonesia yang baik, benar, dan natural. |
 | ardana.wirasakti | 2026-11-28 | 08:38 WIB | Penambahan workflow CI/CD otomatis GitHub Pages (`.github/workflows/deploy.yml`) dan file `public/.nojekyll` agar folder `_astro/` terbaca normal saat deploy. |
 | ardana.wirasakti | 2026-11-28 | 08:52 WIB | Konfigurasi `site: 'https://dtm-web.github.io'` di `astro.config.mjs`, inisialisasi Git lokal, dan persiapan push ke `https://github.com/dtm-web/dtm-web.github.io.git`. |
+
+| ardana.wirasakti | 2026-11-28 | 09:02 WIB | Menambahkan field wajib `Nomor WhatsApp` pada formulir Kirim Pesan Konsultasi (`ContactSection.astro` & `translations.ts`) beserta payload ke Web3Forms. |

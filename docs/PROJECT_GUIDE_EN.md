@@ -52,3 +52,5 @@ This document records the development history, feature additions, and rule updat
 | ardana.wirasakti | 2026-11-28 | 08:32 WIB | Conducted a full-project Indonesian copywriting audit across `translations.ts` and `HeroSection.astro`, replacing stiff literal translations (e.g., *"Ringkasan Proyek"*, hardcoded *"Mid-2020"*) with natural, idiomatic Indonesian. |
 | ardana.wirasakti | 2026-11-28 | 08:38 WIB | Added automated GitHub Pages CI/CD workflow (`.github/workflows/deploy.yml`) and `public/.nojekyll` to ensure `_astro/` assets are served properly. |
 | ardana.wirasakti | 2026-11-28 | 08:52 WIB | Configured `site: 'https://dtm-web.github.io'` in `astro.config.mjs`, initialized local Git, and prepared initial push to `https://github.com/dtm-web/dtm-web.github.io.git`. |
+
+| ardana.wirasakti | 2026-11-28 | 09:02 WIB | Added required `WhatsApp Number` field to the consultation inquiry form (`ContactSection.astro` & `translations.ts`) and included it in the Web3Forms payload. |

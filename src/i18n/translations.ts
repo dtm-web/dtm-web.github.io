@@ -164,6 +164,8 @@ export interface TranslationSchema {
     companyPlaceholder: string;
     emailInputLabel: string;
     emailPlaceholder: string;
+    whatsappLabel: string;
+    whatsappPlaceholder: string;
     serviceLabel: string;
     serviceOptions: string[];
     messageLabel: string;
@@ -528,6 +530,8 @@ export const translations: Record<Locale, TranslationSchema> = {
       companyPlaceholder: 'Nama perusahaan',
       emailInputLabel: 'Email',
       emailPlaceholder: 'nama@perusahaan.co.id',
+      whatsappLabel: 'Nomor WhatsApp',
+      whatsappPlaceholder: '0812-3456-7890',
       serviceLabel: 'Layanan yang Dibutuhkan',
       serviceOptions: [
         'Web Development',
@@ -900,6 +904,8 @@ export const translations: Record<Locale, TranslationSchema> = {
       companyPlaceholder: 'Company name',
       emailInputLabel: 'Business Email',
       emailPlaceholder: 'name@company.com',
+      whatsappLabel: 'WhatsApp Number',
+      whatsappPlaceholder: '+62 812-3456-7890',
       serviceLabel: 'Required Service',
       serviceOptions: [
         'Web Development',
