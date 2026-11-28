@@ -1,0 +1,316 @@
+---
+import type { TranslationSchema } from '../i18n/translations';
+
+interface Props {
+  t: TranslationSchema['products'];
+}
+
+const { t } = Astro.props;
+---
+
+<section id="products" class="border-b border-[var(--border)] bg-[var(--bg)] py-16 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <!-- Section Header -->
+    <div class="grid grid-cols-1 gap-6 pb-10 lg:grid-cols-12 lg:items-end">
+      <div class="flex flex-col gap-3 md:flex-row md:items-start md:gap-6 lg:col-span-7">
+        <span data-i18n="products.verticalLabel" class="vertical-rl-md shrink-0 text-[11px] font-semibold tracking-[0.26em] uppercase text-[var(--accent)]">
+          {t.verticalLabel}
+        </span>
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="tabular-nums text-xs font-semibold tracking-widest text-[var(--ink-muted)]">
+              {t.index}
+            </span>
+            <span class="inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[var(--accent)]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+              <span data-i18n="products.badge">{t.badge}</span>
+            </span>
+          </div>
+          <h2 data-i18n="products.title" class="mt-2.5 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl lg:text-5xl">
+            {t.title}
+          </h2>
+        </div>
+      </div>
+
+      <p data-i18n="products.subtitle" class="text-sm leading-relaxed text-[var(--ink-muted)] lg:col-span-5 sm:text-base">
+        {t.subtitle}
+      </p>
+    </div>
+
+    <!-- Unified Architectural Product Showcase Frame -->
+    <div class="reveal border border-[var(--border)] bg-[var(--bg-elevated)]">
+      <!-- Top Split: Stacked Card Slider + Overview & CTA -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left: Interactive Stacked Card Slider (Slider Bertumpuk) -->
+        <div class="flex flex-col justify-between border-b border-[var(--border)] bg-[var(--surface)]/70 p-5 sm:p-7 lg:col-span-7 lg:border-r lg:border-b-0">
+          <!-- Stacked Deck Stage (flex-col cards prevent bottom image clipping) -->
+          <div
+            id="cms-stack-stage"
+            class="relative mr-5 mb-5 aspect-[16/8.6] select-none sm:mr-6 sm:mb-6"
+            aria-roledescription="carousel"
+            aria-label="Enterprise CMS Screenshots"
+          >
+            {t.slides.map((slide, idx) => (
+              <div
+                data-cms-slide={idx}
+                class:list={[
+                  'absolute inset-0 flex cursor-pointer flex-col overflow-hidden border border-[var(--border)] bg-[#111215] shadow-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                  idx === 0 && 'z-30 translate-x-0 translate-y-0 scale-100 opacity-100',
+                  idx === 1 && 'z-20 translate-x-2.5 translate-y-2.5 scale-[0.97] opacity-80 sm:translate-x-3.5 sm:translate-y-3.5',
+                  idx === 2 && 'z-10 translate-x-5 translate-y-5 scale-[0.94] opacity-55 sm:translate-x-7 sm:translate-y-7',
+                ]}
+              >
+                <!-- Minimal Dark App Bar -->
+                <div class="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#16181D] px-3.5 py-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-2 w-2 rounded-full bg-white/20"></span>
+                    <span class="h-2 w-2 rounded-full bg-white/20"></span>
+                    <span class="h-2 w-2 rounded-full bg-[var(--accent)]"></span>
+                  </div>
+                  <span data-i18n={`products.slides.${idx}.label`} class="text-[10px] font-semibold tracking-[0.18em] uppercase text-zinc-300">
+                    {slide.label}
+                  </span>
+                  <span class="tabular-nums text-[10px] font-bold text-[var(--accent)]">{slide.code}</span>
+                </div>
+
+                <div class="min-h-0 flex-1 overflow-hidden bg-[#111215]">
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    class="pointer-events-none block h-full w-full object-cover object-top"
+                    width="1024"
+                    height="489"
+                    loading="lazy"
+                    draggable="false"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Slider Navigation Bar: Screen Tabs + Prev/Next -->
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+            <div class="flex flex-wrap items-center gap-1.5">
+              {t.slides.map((slide, idx) => (
+                <button
+                  type="button"
+                  data-cms-tab={idx}
+                  class:list={[
+                    'inline-flex cursor-pointer items-center gap-1.5 rounded-sm border px-2.5 py-1.5 text-[11px] font-semibold transition-colors',
+                    idx === 0
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]',
+                  ]}
+                >
+                  <span class="tabular-nums">{slide.code}</span>
+                  <span data-i18n={`products.slides.${idx}.label`}>{slide.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button
+                id="cms-prev-btn"
+                type="button"
+                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                aria-label="Previous screenshot"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <button
+                id="cms-next-btn"
+                type="button"
+                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                aria-label="Next screenshot"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Product Overview, Highlights & Request Demo CTA -->
+        <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-9">
+          <div>
+            <p data-i18n="products.description" class="text-[15px] leading-relaxed text-[var(--ink)]">
+              {t.description}
+            </p>
+
+            <!-- Key Highlights -->
+            <div class="mt-6 border-t border-[var(--border)] pt-5">
+              <p data-i18n="products.highlightsLabel" class="mb-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--accent)]">
+                {t.highlightsLabel}
+              </p>
+              <ul class="space-y-2.5">
+                {t.highlights.map((item, idx) => (
+                  <li class="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                    <svg class="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    <span data-i18n={`products.highlights.${idx}`}>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Request Demo CTA -->
+          <div class="mt-7 border-t border-[var(--border)] pt-6">
+            <a
+              id="request-demo-cms-btn"
+              href="#contact"
+              class="inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] sm:w-auto"
+            >
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="14" x="3" y="4" rx="2" />
+                <path d="M8 20h8M12 18v2" />
+              </svg>
+              <span data-i18n="products.requestDemoCta">{t.requestDemoCta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <p data-i18n="products.demoNote" class="mt-3 text-xs leading-relaxed text-[var(--ink-muted)]">
+              {t.demoNote}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Integrated Module Bar (Seamless part of the same product frame) -->
+      <div class="border-t border-[var(--border)] bg-[var(--surface)]/65">
+        <div class="border-b border-[var(--border)] px-6 py-3 sm:px-8">
+          <p data-i18n="products.modulesLabel" class="text-[10px] font-semibold tracking-[0.22em] uppercase text-[var(--ink-muted)]">
+            {t.modulesLabel}
+          </p>
+        </div>
+        <div class="grid grid-cols-1 divide-y divide-[var(--border)] md:grid-cols-3 md:divide-x md:divide-y-0">
+          {t.modules.map((mod, mIdx) => (
+            <div class="p-5 sm:px-8 sm:py-6">
+              <div class="flex items-baseline justify-between">
+                <h3 data-i18n={`products.modules.${mIdx}.title`} class="text-sm font-bold text-[var(--ink)] sm:text-base">
+                  {mod.title}
+                </h3>
+                <span class="tabular-nums text-xs font-semibold text-[var(--accent)]">{mod.code}</span>
+              </div>
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                {mod.items.map((item) => (
+                  <span class="border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs font-medium text-[var(--ink)]">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const initProductShowcase = () => {
+      const demoBtn = document.getElementById('request-demo-cms-btn');
+      if (demoBtn) {
+        demoBtn.addEventListener('click', () => {
+          const msgEl = document.getElementById('inq-message');
+          const serviceEl = document.getElementById('inq-service');
+          const isEn = document.documentElement.lang === 'en';
+
+          if (serviceEl) {
+            serviceEl.value = 'Custom Software & Sistem Informasi';
+          }
+          if (msgEl && !msgEl.value.trim()) {
+            msgEl.value = isEn
+              ? 'Hello DTM team, I would like to request a live demo of Enterprise CMS for our company.'
+              : 'Halo tim DTM, saya ingin menjadwalkan demo produk Enterprise CMS untuk perusahaan kami.';
+          }
+        });
+      }
+
+      const stage = document.getElementById('cms-stack-stage');
+      const slides = Array.from(document.querySelectorAll('[data-cms-slide]'));
+      const tabs = Array.from(document.querySelectorAll('[data-cms-tab]'));
+      const prevBtn = document.getElementById('cms-prev-btn');
+      const nextBtn = document.getElementById('cms-next-btn');
+      if (!stage || slides.length === 0) return;
+
+      let activeIdx = 0;
+      let isHovering = false;
+      let startX = 0;
+
+      const posClasses = [
+        ['z-30', 'translate-x-0', 'translate-y-0', 'scale-100', 'opacity-100'],
+        ['z-20', 'translate-x-2.5', 'translate-y-2.5', 'sm:translate-x-3.5', 'sm:translate-y-3.5', 'scale-[0.97]', 'opacity-80'],
+        ['z-10', 'translate-x-5', 'translate-y-5', 'sm:translate-x-7', 'sm:translate-y-7', 'scale-[0.94]', 'opacity-55'],
+      ];
+      const allPosTokens = Array.from(new Set(posClasses.flat()));
+
+      const renderStack = () => {
+        slides.forEach((slide, i) => {
+          const relPos = (i - activeIdx + slides.length) % slides.length;
+          slide.classList.remove(...allPosTokens);
+          slide.classList.add(...(posClasses[relPos] || posClasses[2]));
+          slide.setAttribute('aria-hidden', String(relPos !== 0));
+        });
+
+        tabs.forEach((tab, i) => {
+          const isAct = i === activeIdx;
+          tab.classList.toggle('border-[var(--accent)]', isAct);
+          tab.classList.toggle('bg-[var(--accent)]', isAct);
+          tab.classList.toggle('text-white', isAct);
+          tab.classList.toggle('border-[var(--border)]', !isAct);
+          tab.classList.toggle('bg-[var(--bg)]', !isAct);
+          tab.classList.toggle('text-[var(--ink-muted)]', !isAct);
+        });
+      };
+
+      const goTo = (next) => {
+        activeIdx = (next + slides.length) % slides.length;
+        renderStack();
+      };
+
+      slides.forEach((slide, i) => {
+        slide.addEventListener('click', () => {
+          goTo(i === activeIdx ? activeIdx + 1 : i);
+        });
+      });
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => goTo(i));
+      });
+
+      if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIdx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIdx + 1));
+
+      stage.addEventListener('mouseenter', () => { isHovering = true; });
+      stage.addEventListener('mouseleave', () => { isHovering = false; });
+
+      stage.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+      stage.addEventListener('pointerup', (e) => {
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 40) {
+          goTo(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+        }
+      });
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        window.setInterval(() => {
+          if (!isHovering) goTo(activeIdx + 1);
+        }, 5000);
+      }
+
+      renderStack();
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initProductShowcase);
+    } else {
+      initProductShowcase();
+    }
+  })();
+</script>

@@ -1,0 +1,369 @@
+---
+import type { TranslationSchema } from '../i18n/translations';
+
+interface Props {
+  t: TranslationSchema['contact'];
+}
+
+const { t } = Astro.props;
+---
+
+<section id="contact" class="border-b border-[var(--border)] bg-[var(--bg)]">
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left Info & Direct Channels -->
+      <div class="border-b border-[var(--border)] py-16 lg:col-span-5 lg:border-r lg:border-b-0 lg:py-24 lg:pr-12">
+        <div class="flex flex-col-reverse gap-3 md:flex-row md:items-start md:justify-between md:gap-4">
+          <div>
+            <span class="tabular-nums text-xs font-semibold tracking-widest text-[var(--accent)]">
+              {t.index}
+            </span>
+            <h2 data-i18n="contact.title" class="mt-2 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+              {t.title}
+            </h2>
+          </div>
+          <span data-i18n="contact.verticalLabel" class="vertical-rl-md shrink-0 text-[11px] font-semibold tracking-[0.26em] uppercase text-[var(--ink-muted)]">
+            {t.verticalLabel}
+          </span>
+        </div>
+
+        <p data-i18n="contact.subtitle" class="mt-5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+          {t.subtitle}
+        </p>
+
+        <!-- Contact Details Table -->
+        <div class="mt-10 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          <div class="py-4">
+            <p data-i18n="contact.addressLabel" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[var(--ink-muted)]">
+              {t.addressLabel}
+            </p>
+            <p class="mt-1 text-sm leading-relaxed text-[var(--ink)]">
+              {t.addressValue}
+            </p>
+            <a
+              href="https://www.google.com/maps/place/Ilisium+Technology+(PT+Digital+Teknologi+Multiguna)/@-6.3038383,106.683024,17z/data=!3m1!4b1!4m6!3m5!1s0x2e69efe0ab085b33:0xedaeff0ed04d9ad6!8m2!3d-6.3038436!4d106.6855989!16s%2Fg%2F11k6dv3b8w?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
+            >
+              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span data-i18n="contact.mapsLink">{t.mapsLink}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="py-4">
+            <p data-i18n="contact.phoneLabel" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[var(--ink-muted)]">
+              {t.phoneLabel}
+            </p>
+            <p class="mt-1 tabular-nums text-sm font-semibold text-[var(--ink)]">
+              {t.phoneValue}
+            </p>
+          </div>
+          <div class="py-4">
+            <p data-i18n="contact.emailLabel" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[var(--ink-muted)]">
+              {t.emailLabel}
+            </p>
+            <a
+              href={`mailto:${t.emailValue}`}
+              class="mt-1 inline-block text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              {t.emailValue}
+            </a>
+          </div>
+          <div class="py-4">
+            <p data-i18n="contact.hoursLabel" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[var(--ink-muted)]">
+              {t.hoursLabel}
+            </p>
+            <p data-i18n="contact.hoursValue" class="mt-1 text-sm text-[var(--ink)]">
+              {t.hoursValue}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap print:hidden">
+          <a
+            href="/docs/DTM-Company-Profile.pdf"
+            download="DTM-Company-Profile.pdf"
+            class="inline-flex w-full items-center justify-center gap-2.5 rounded-sm border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] sm:w-auto"
+          >
+            <svg class="h-4 w-4 shrink-0 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            <span data-i18n="contact.downloadPdf">{t.downloadPdf}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Project Brief Form -->
+      <div class="py-16 lg:col-span-7 lg:py-24 lg:pl-14 print:hidden">
+        <div class="border border-[var(--border)] bg-[var(--bg-elevated)] p-6 sm:p-10">
+          <h3 data-i18n="contact.formTitle" class="text-xl font-bold text-[var(--ink)]">
+            {t.formTitle}
+          </h3>
+
+          <form id="dtm-inquiry-form" class="mt-7 space-y-5" data-email={t.emailValue} data-access-key="635c3201-2853-4333-b754-9ff201d0448c">
+            <!-- Web3Forms Honeypot Anti-Spam -->
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="inq-name" class="block text-xs font-semibold tracking-wider uppercase text-[var(--ink-muted)]">
+                  <span data-i18n="contact.nameLabel">{t.nameLabel}</span> *
+                </label>
+                <input
+                  id="inq-name"
+                  name="name"
+                  type="text"
+                  required
+                  data-i18n-placeholder="contact.namePlaceholder"
+                  placeholder={t.namePlaceholder}
+                  class="mt-2 w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="inq-company" class="block text-xs font-semibold tracking-wider uppercase text-[var(--ink-muted)]">
+                  <span data-i18n="contact.companyLabel">{t.companyLabel}</span>
+                </label>
+                <input
+                  id="inq-company"
+                  name="company"
+                  type="text"
+                  data-i18n-placeholder="contact.companyPlaceholder"
+                  placeholder={t.companyPlaceholder}
+                  class="mt-2 w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="inq-email" class="block text-xs font-semibold tracking-wider uppercase text-[var(--ink-muted)]">
+                  <span data-i18n="contact.emailInputLabel">{t.emailInputLabel}</span> *
+                </label>
+                <input
+                  id="inq-email"
+                  name="email"
+                  type="email"
+                  required
+                  data-i18n-placeholder="contact.emailPlaceholder"
+                  placeholder={t.emailPlaceholder}
+                  class="mt-2 w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="inq-service" class="block text-xs font-semibold tracking-wider uppercase text-[var(--ink-muted)]">
+                  <span data-i18n="contact.serviceLabel">{t.serviceLabel}</span>
+                </label>
+                <select
+                  id="inq-service"
+                  name="service"
+                  class="mt-2 w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                >
+                  {t.serviceOptions.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="inq-message" class="block text-xs font-semibold tracking-wider uppercase text-[var(--ink-muted)]">
+                <span data-i18n="contact.messageLabel">{t.messageLabel}</span> *
+              </label>
+              <textarea
+                id="inq-message"
+                name="message"
+                rows="4"
+                required
+                data-i18n-placeholder="contact.messagePlaceholder"
+                placeholder={t.messagePlaceholder}
+                class="mt-2 w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                id="inq-submit-btn"
+                type="submit"
+                class="inline-flex items-center justify-center gap-2.5 rounded-sm bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span id="inq-submit-label" data-i18n="contact.submitButton">{t.submitButton}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <p data-i18n="contact.formMicroCopy" class="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+              {t.formMicroCopy}
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Prominent Form Status Modal (Success / Error) -->
+<div
+  id="dtm-form-status-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4 backdrop-blur-[2px] print:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="form-status-title"
+>
+  <div class="relative w-full max-w-md border border-[var(--border)] bg-[var(--bg)] p-7 text-center shadow-2xl sm:p-9">
+    <!-- Success Icon -->
+    <div id="form-status-icon-success" class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+      <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+      </svg>
+    </div>
+
+    <!-- Error Icon -->
+    <div id="form-status-icon-error" class="mx-auto hidden h-14 w-14 items-center justify-center rounded-full bg-red-500/15 text-red-600 dark:text-red-400">
+      <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" x2="12" y1="8" y2="12" />
+        <line x1="12" x2="12.01" y1="16" y2="16" />
+      </svg>
+    </div>
+
+    <h3 id="form-status-title" class="mt-5 text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl"></h3>
+    <p id="form-status-desc" class="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]"></p>
+
+    <button
+      id="form-status-close"
+      type="button"
+      class="mt-7 inline-flex w-full cursor-pointer items-center justify-center rounded-sm bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+    >
+      <span data-i18n="contact.closeModal">{t.closeModal}</span>
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const initInquiryForm = () => {
+      const form = document.getElementById('dtm-inquiry-form');
+      const submitBtn = document.getElementById('inq-submit-btn');
+      const submitLabel = document.getElementById('inq-submit-label');
+      const modal = document.getElementById('dtm-form-status-modal');
+      const iconSuccess = document.getElementById('form-status-icon-success');
+      const iconError = document.getElementById('form-status-icon-error');
+      const titleEl = document.getElementById('form-status-title');
+      const descEl = document.getElementById('form-status-desc');
+      const closeBtn = document.getElementById('form-status-close');
+      const i18nEl = document.getElementById('dtm-i18n-data');
+      if (!form) return;
+
+      let dict = {};
+      if (i18nEl) {
+        try {
+          dict = JSON.parse(i18nEl.textContent || '{}');
+        } catch (_) {}
+      }
+
+      const closeStatusModal = () => {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      };
+
+      const showStatusModal = (isSuccess) => {
+        if (!modal) return;
+        const locale = document.documentElement.lang === 'en' ? 'en' : 'id';
+        const c = (dict[locale] && dict[locale].contact) || {};
+
+        if (iconSuccess) iconSuccess.classList.toggle('hidden', !isSuccess);
+        if (iconError) iconError.classList.toggle('hidden', isSuccess);
+        if (titleEl) {
+          titleEl.textContent = isSuccess
+            ? (c.formSuccessTitle || (locale === 'en' ? 'Message Sent Successfully!' : 'Pesan Berhasil Terkirim!'))
+            : (c.formErrorTitle || (locale === 'en' ? 'Failed to Send Message' : 'Pengiriman Pesan Gagal'));
+        }
+        if (descEl) {
+          descEl.textContent = isSuccess ? (c.formSuccess || '') : (c.formError || '');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      };
+
+      if (closeBtn) closeBtn.addEventListener('click', closeStatusModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeStatusModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeStatusModal();
+        }
+      });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const accessKey = form.getAttribute('data-access-key') || '';
+        const data = new FormData(form);
+        if (data.get('botcheck')) return;
+
+        const name = String(data.get('name') || '').trim();
+        const company = String(data.get('company') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const service = String(data.get('service') || '').trim();
+        const message = String(data.get('message') || '').trim();
+
+        if (!name || !email || !message) return;
+
+        const isEn = document.documentElement.lang === 'en';
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = isEn ? 'Sending...' : 'Mengirim...';
+
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: accessKey,
+              subject: `[DTM Website Inquiry] ${service} — ${company || name}`,
+              from_name: 'DTM Company Profile',
+              name,
+              company: company || '-',
+              email,
+              service,
+              message,
+            }),
+          });
+          const result = await res.json();
+          if (res.ok && result.success) {
+            form.reset();
+            showStatusModal(true);
+          } else {
+            showStatusModal(false);
+          }
+        } catch (_) {
+          showStatusModal(false);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitLabel) submitLabel.textContent = isEn ? 'Send Message' : 'Kirim Pesan';
+        }
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initInquiryForm);
+    } else {
+      initInquiryForm();
+    }
+  })();
+</script>

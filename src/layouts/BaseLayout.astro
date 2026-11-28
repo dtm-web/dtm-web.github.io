@@ -1,0 +1,246 @@
+---
+import '../styles/global.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+}
+
+const { title, description, locale } = Astro.props;
+const canonicalPath = locale === 'id' ? '/' : '/en/';
+const ogLocale = locale === 'id' ? 'id_ID' : 'en_US';
+---
+
+<!doctype html>
+<html lang={locale} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalPath} />
+    <link rel="alternate" hreflang="id" href="/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="alternate" hreflang="x-default" href="/" />
+
+    <!-- Open Graph / Social Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/images/og-image.png" />
+
+    <!-- Apply saved theme before first paint (default: light) -->
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('dtm-theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-[var(--bg)] pt-16 text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-white sm:pt-18 lg:pl-[52px] print:pt-0">
+    <slot />
+
+    <script id="dtm-i18n-data" type="application/json" set:html={JSON.stringify(translations)}></script>
+
+    <script is:inline>
+      (function () {
+        // Scroll reveal observer
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+          );
+          reveals.forEach((el) => observer.observe(el));
+        } else {
+          reveals.forEach((el) => el.classList.add('is-visible'));
+        }
+
+        // Theme toggle handler
+        const themeBtns = document.querySelectorAll('[data-theme-toggle]');
+        const syncThemeIcons = () => {
+          const isDark = document.documentElement.classList.contains('dark');
+          document.querySelectorAll('[data-icon-sun]').forEach((el) => {
+            el.classList.toggle('hidden', !isDark);
+          });
+          document.querySelectorAll('[data-icon-moon]').forEach((el) => {
+            el.classList.toggle('hidden', isDark);
+          });
+        };
+        syncThemeIcons();
+
+        themeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try {
+              localStorage.setItem('dtm-theme', isDark ? 'dark' : 'light');
+            } catch (_) {}
+            syncThemeIcons();
+          });
+        });
+
+        // Left Rail & Mobile Slide-out Drawer
+        const drawer = document.getElementById('dtm-nav-drawer');
+        const backdrop = document.getElementById('dtm-drawer-backdrop');
+        const toggleBtns = document.querySelectorAll('[data-drawer-toggle]');
+        const closeBtns = document.querySelectorAll('[data-drawer-close]');
+        const drawerLinks = document.querySelectorAll('[data-drawer-link]');
+
+        const setDrawerState = (open) => {
+          if (!drawer || !backdrop) return;
+          drawer.classList.toggle('-translate-x-full', !open);
+          drawer.classList.toggle('invisible', !open);
+          drawer.classList.toggle('pointer-events-none', !open);
+          backdrop.classList.toggle('hidden', !open);
+          document.body.classList.toggle('overflow-hidden', open);
+          toggleBtns.forEach((btn) => btn.setAttribute('aria-expanded', String(open)));
+        };
+
+        toggleBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const isClosed = drawer?.classList.contains('-translate-x-full');
+            setDrawerState(Boolean(isClosed));
+          });
+        });
+
+        closeBtns.forEach((btn) => btn.addEventListener('click', () => setDrawerState(false)));
+        backdrop?.addEventListener('click', () => setDrawerState(false));
+        drawerLinks.forEach((link) => link.addEventListener('click', () => setDrawerState(false)));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setDrawerState(false);
+        });
+
+        // Zero-reload instant language switcher
+        const i18nEl = document.getElementById('dtm-i18n-data');
+        const langBtns = document.querySelectorAll('[data-lang-switch]');
+        const mobileLangBtn = document.getElementById('mobile-lang-btn');
+        const mobileLangMenu = document.getElementById('mobile-lang-menu');
+
+        const setMobileLangOpen = (open) => {
+          if (!mobileLangBtn || !mobileLangMenu) return;
+          mobileLangMenu.classList.toggle('hidden', !open);
+          mobileLangBtn.setAttribute('aria-expanded', String(open));
+        };
+
+        if (mobileLangBtn && mobileLangMenu) {
+          mobileLangBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = mobileLangMenu.classList.contains('hidden');
+            setMobileLangOpen(isHidden);
+          });
+          document.addEventListener('click', (e) => {
+            if (!mobileLangMenu.contains(e.target) && !mobileLangBtn.contains(e.target)) {
+              setMobileLangOpen(false);
+            }
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setMobileLangOpen(false);
+          });
+        }
+
+        if (i18nEl && langBtns.length > 0) {
+          let dict = null;
+          try {
+            dict = JSON.parse(i18nEl.textContent || '{}');
+          } catch (_) {}
+
+          const getByPath = (obj, path) =>
+            path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
+
+          const applyLocale = (nextLocale) => {
+            if (!dict || !dict[nextLocale]) return;
+            const t = dict[nextLocale];
+
+            document.documentElement.lang = nextLocale;
+            if (t.meta && t.meta.title) document.title = t.meta.title;
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc && t.meta && t.meta.description) {
+              metaDesc.setAttribute('content', t.meta.description);
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+              const key = el.getAttribute('data-i18n');
+              if (!key) return;
+              const val = getByPath(t, key);
+              if (typeof val === 'string') {
+                el.textContent = val;
+              }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+              const key = el.getAttribute('data-i18n-placeholder');
+              if (!key) return;
+              const val = getByPath(t, key);
+              if (typeof val === 'string') {
+                el.setAttribute('placeholder', val);
+              }
+            });
+
+            langBtns.forEach((btn) => {
+              const isActive = btn.getAttribute('data-lang-switch') === nextLocale;
+              btn.setAttribute('aria-pressed', String(isActive));
+              btn.classList.toggle('bg-[var(--ink)]', isActive);
+              btn.classList.toggle('text-[var(--bg)]', isActive);
+              btn.classList.toggle('text-[var(--ink-muted)]', !isActive);
+              btn.classList.toggle('hover:text-[var(--ink)]', !isActive);
+            });
+
+            document.querySelectorAll('[data-mobile-lang-label]').forEach((el) => {
+              el.textContent = nextLocale.toUpperCase();
+            });
+            document.querySelectorAll('[data-mobile-flag]').forEach((el) => {
+              el.classList.toggle('hidden', el.getAttribute('data-mobile-flag') !== nextLocale);
+            });
+            setMobileLangOpen(false);
+
+            try {
+              localStorage.setItem('dtm-locale', nextLocale);
+              const nextPath = (nextLocale === 'en' ? '/en/' : '/') + (window.location.hash || '');
+              window.history.replaceState(null, '', nextPath);
+            } catch (_) {}
+          };
+
+          langBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = btn.getAttribute('data-lang-switch');
+              if (target === 'id' || target === 'en') {
+                applyLocale(target);
+              }
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

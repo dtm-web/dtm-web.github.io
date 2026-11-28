@@ -1,0 +1,283 @@
+---
+import type { Locale, TranslationSchema } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  t: TranslationSchema['nav'];
+}
+
+const { locale, t } = Astro.props;
+const navItems = [
+  { num: '01', key: 'nav.about', label: t.about, href: '#about' },
+  { num: '02', key: 'nav.services', label: t.services, href: '#services' },
+  { num: '03', key: 'nav.clients', label: t.clients, href: '#clients' },
+  { num: '04', key: 'nav.products', label: t.products, href: '#products' },
+  { num: '05', key: 'nav.process', label: t.process, href: '#process' },
+  { num: '06', key: 'nav.contact', label: t.contact, href: '#contact' },
+];
+---
+
+<!-- Fixed Left Vertical Rail (Desktop lg+, MUUUUU.ORG style) -->
+<aside
+  class="fixed inset-y-0 left-0 z-50 hidden w-[52px] flex-col items-center justify-between border-r border-[var(--border)] bg-[var(--ink)] py-5 text-[var(--bg)] lg:flex dark:bg-[#161920] dark:text-[var(--ink)] print:hidden!"
+  aria-label="Sidebar Navigation Rail"
+>
+  <!-- Top Brand Monogram Mark (matching DTM.png & favicon.svg) -->
+  <a
+    href={locale === 'id' ? '/' : '/en/'}
+    class="flex h-8 w-8 items-center justify-center rounded-[3px] bg-white p-1 transition-transform hover:scale-105"
+    title="PT Digital Teknologi Multiguna (DTM)"
+    aria-label="PT Digital Teknologi Multiguna (DTM)"
+  >
+    <svg viewBox="0 0 64 64" fill="none" class="h-full w-full" aria-hidden="true">
+      <path d="M10 14H32C44.1503 14 54 22.0589 54 32C54 41.9411 44.1503 50 32 50H27V40H32C38.0751 40 43 36.4183 43 32C43 27.5817 38.0751 24 32 24H20V33H10V14Z" fill="#141416" />
+      <rect x="10" y="39" width="14" height="11" rx="1.5" fill="#1D6FF2" />
+    </svg>
+  </a>
+
+  <!-- Center Vertical Trigger Button -->
+  <button
+    type="button"
+    data-drawer-toggle
+    class="group flex cursor-pointer flex-col items-center gap-4 py-4 focus:outline-none"
+    aria-label={t.menuOpen}
+    aria-expanded="false"
+    aria-controls="dtm-nav-drawer"
+  >
+    <span class="flex flex-col gap-1">
+      <span class="h-[1.5px] w-4 bg-current transition-all group-hover:w-5 group-hover:bg-[var(--accent)]"></span>
+      <span class="h-[1.5px] w-3 bg-current transition-all group-hover:w-5 group-hover:bg-[var(--accent)]"></span>
+      <span class="h-[1.5px] w-4 bg-current transition-all group-hover:w-5 group-hover:bg-[var(--accent)]"></span>
+    </span>
+    <span id="left-rail-section-label" class="vertical-rl text-[11px] font-semibold tracking-[0.28em] uppercase transition-colors group-hover:text-[var(--accent)]">
+      {locale === 'en' ? 'MENU — HOME' : 'MENU — BERANDA'}
+    </span>
+  </button>
+
+  <!-- Bottom Year Stamp -->
+  <span class="vertical-rl tabular-nums text-[10px] font-medium tracking-[0.2em] opacity-60">
+    EST.2020
+  </span>
+</aside>
+
+<!-- Backdrop -->
+<div
+  id="dtm-drawer-backdrop"
+  class="fixed inset-0 z-40 hidden bg-black/45 backdrop-blur-[2px] transition-opacity"
+  aria-hidden="true"
+></div>
+
+<!-- Slide-out Navigation Drawer (Desktop & Mobile) -->
+<div
+  id="dtm-nav-drawer"
+  class="invisible pointer-events-none fixed inset-y-0 left-0 z-50 flex w-full max-w-[360px] -translate-x-full flex-col justify-between border-r border-[var(--border)] bg-[var(--bg)] p-6 transition-all duration-300 ease-out sm:p-8 lg:left-[52px]"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.drawerTitle}
+>
+  <div>
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-end border-b border-[var(--border)] pb-4">
+      <button
+        type="button"
+        data-drawer-close
+        class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-[var(--border)] text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+        aria-label={t.menuClose}
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Numbered Navigation Links -->
+    <nav class="mt-6 flex flex-col divide-y divide-[var(--border)]" aria-label="Drawer Navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          data-drawer-link
+          data-section-id={item.href.slice(1)}
+          class="drawer-nav-link group flex items-baseline justify-between py-4 transition-all hover:text-[var(--accent)]"
+        >
+          <span data-i18n={item.key} class="text-lg font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+            {item.label}
+          </span>
+          <span class="tabular-nums text-xs font-semibold text-[var(--ink-muted)] group-hover:text-[var(--accent)]">
+            {item.num}
+          </span>
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  <!-- Drawer Footer Controls (Language + Theme + CTA) -->
+  <div class="space-y-4 border-t border-[var(--border)] pt-6">
+    <div class="flex items-center justify-between gap-3">
+      <!-- Language Switcher (Zero-Reload) -->
+      <div class="flex items-center rounded-sm border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5 text-xs font-semibold">
+        <button
+          type="button"
+          data-lang-switch="id"
+          class:list={[
+            'flex cursor-pointer items-center gap-1.5 rounded-[2px] px-2.5 py-1 transition-colors',
+            locale === 'id'
+              ? 'bg-[var(--ink)] text-[var(--bg)]'
+              : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
+          ]}
+          aria-pressed={locale === 'id' ? 'true' : 'false'}
+        >
+          <svg class="h-3.5 w-4.5 shrink-0 rounded-[1px] border border-black/10" viewBox="0 0 24 16" aria-hidden="true">
+            <rect width="24" height="8" fill="#DC2626" />
+            <rect y="8" width="24" height="8" fill="#FFFFFF" />
+          </svg>
+          <span>ID</span>
+        </button>
+        <button
+          type="button"
+          data-lang-switch="en"
+          class:list={[
+            'flex cursor-pointer items-center gap-1.5 rounded-[2px] px-2.5 py-1 transition-colors',
+            locale === 'en'
+              ? 'bg-[var(--ink)] text-[var(--bg)]'
+              : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
+          ]}
+          aria-pressed={locale === 'en' ? 'true' : 'false'}
+        >
+          <svg class="h-3.5 w-4.5 shrink-0 rounded-[1px] border border-black/10" viewBox="0 0 24 16" aria-hidden="true">
+            <rect width="24" height="16" fill="#012169" />
+            <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="2.6" />
+            <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4" />
+            <path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="4.4" />
+            <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6" />
+          </svg>
+          <span>EN</span>
+        </button>
+      </div>
+
+      <!-- Theme Toggle -->
+      <button
+        type="button"
+        data-theme-toggle
+        class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--ink-muted)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
+        aria-label="Toggle theme"
+      >
+        <svg data-icon-sun class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg data-icon-moon class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+    </div>
+
+    <a
+      href="#contact"
+      data-drawer-link
+      class="flex w-full items-center justify-center gap-2 rounded-sm bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+    >
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span data-i18n="nav.cta">{t.cta}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const initRailSync = () => {
+      const railLabel = document.getElementById('left-rail-section-label');
+      const i18nEl = document.getElementById('dtm-i18n-data');
+      if (!railLabel) return;
+
+      let dict = {};
+      if (i18nEl) {
+        try {
+          dict = JSON.parse(i18nEl.textContent || '{}');
+        } catch (_) {}
+      }
+
+      const sectionMap = [
+        { id: 'about', num: '01', key: 'about' },
+        { id: 'services', num: '02', key: 'services' },
+        { id: 'clients', num: '03', key: 'clients' },
+        { id: 'products', num: '04', key: 'products' },
+        { id: 'process', num: '05', key: 'process' },
+        { id: 'contact', num: '06', key: 'contact' },
+      ];
+
+      const drawerSectionLinks = document.querySelectorAll('.drawer-nav-link[data-section-id]');
+      let activeId = null;
+
+      const syncDrawerActive = () => {
+        drawerSectionLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-section-id') === activeId;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      const renderRailLabel = () => {
+        const locale = document.documentElement.lang === 'en' ? 'en' : 'id';
+        const nav = dict[locale] && dict[locale].nav;
+        syncDrawerActive();
+        if (!activeId) {
+          railLabel.textContent = locale === 'en' ? 'MENU — HOME' : 'MENU — BERANDA';
+          return;
+        }
+        const entry = sectionMap.find((s) => s.id === activeId);
+        if (!entry) return;
+        const label = (nav && nav[entry.key]) ? String(nav[entry.key]).toUpperCase() : entry.id.toUpperCase();
+        railLabel.textContent = `${entry.num} — ${label}`;
+      };
+
+      const updateActiveFromScroll = () => {
+        if (window.scrollY < 240) {
+          if (activeId !== null) {
+            activeId = null;
+            renderRailLabel();
+          }
+          return;
+        }
+
+        const threshold = window.innerHeight * 0.35;
+        let current = null;
+        for (const s of sectionMap) {
+          const el = document.getElementById(s.id);
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= threshold) {
+            current = s.id;
+          }
+        }
+        if (current !== activeId) {
+          activeId = current;
+          renderRailLabel();
+        }
+      };
+
+      window.addEventListener('scroll', updateActiveFromScroll, { passive: true });
+      window.addEventListener('hashchange', updateActiveFromScroll);
+      document.querySelectorAll('[data-lang-switch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.requestAnimationFrame(renderRailLabel);
+        });
+      });
+
+      updateActiveFromScroll();
+      renderRailLabel();
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initRailSync);
+    } else {
+      initRailSync();
+    }
+  })();
+</script>

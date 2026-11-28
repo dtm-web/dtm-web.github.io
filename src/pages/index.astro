@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeftNavRail from '../components/LeftNavRail.astro';
+import Header from '../components/Header.astro';
+import HeroSection from '../components/HeroSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import ClientsSection from '../components/ClientsSection.astro';
+import ProductsSection from '../components/ProductsSection.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { translations } from '../i18n/translations';
+
+const locale = 'id' as const;
+const t = translations[locale];
+---
+
+<BaseLayout title={t.meta.title} description={t.meta.description} locale={locale}>
+  <LeftNavRail locale={locale} t={t.nav} />
+  <Header locale={locale} t={t.nav} />
+  <main>
+    <HeroSection t={t.hero} />
+    <AboutSection t={t.about} />
+    <ServicesSection t={t.services} />
+    <ClientsSection t={t.clients} />
+    <ProductsSection t={t.products} />
+    <ProcessSection t={t.process} />
+    <ContactSection t={t.contact} />
+  </main>
+  <Footer t={t.footer} />
+  <FloatingWhatsApp t={t.contact} />
+</BaseLayout>

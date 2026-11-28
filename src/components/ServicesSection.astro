@@ -1,0 +1,97 @@
+---
+import type { TranslationSchema } from '../i18n/translations';
+
+interface Props {
+  t: TranslationSchema['services'];
+}
+
+const { t } = Astro.props;
+---
+
+<section id="services" class="border-b border-[var(--border)] bg-[var(--surface)]/55">
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <!-- Section Header Row -->
+    <div class="grid grid-cols-1 border-b border-[var(--border)] py-14 lg:grid-cols-12 lg:items-end lg:py-20">
+      <div class="flex flex-col gap-3 md:flex-row md:items-start md:gap-6 lg:col-span-7">
+        <span data-i18n="services.verticalLabel" class="vertical-rl-md shrink-0 text-[11px] font-semibold tracking-[0.26em] uppercase text-[var(--accent)]">
+          {t.verticalLabel}
+        </span>
+        <div>
+          <span class="tabular-nums text-xs font-semibold tracking-widest text-[var(--ink-muted)]">
+            {t.index} — 04
+          </span>
+          <h2 data-i18n="services.title" class="mt-2 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl lg:text-5xl">
+            {t.title}
+          </h2>
+        </div>
+      </div>
+      <p data-i18n="services.subtitle" class="mt-5 text-sm leading-relaxed text-[var(--ink-muted)] lg:col-span-5 lg:mt-0 lg:pl-8 sm:text-base">
+        {t.subtitle}
+      </p>
+    </div>
+
+    <!-- 2x2 Editorial Hairline Grid (Strictly 4 Core Services) -->
+    <div class="grid grid-cols-1 divide-y divide-[var(--border)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+      {t.items.map((service, index) => (
+        <article
+          id={service.id}
+          class:list={[
+            'reveal group relative flex flex-col justify-between bg-[var(--bg)] p-7 transition-colors duration-300 hover:bg-[var(--bg-elevated)] sm:p-10 lg:p-12',
+            index >= 2 && 'lg:border-t lg:border-[var(--border)]',
+          ]}
+        >
+          <div>
+            <!-- Top Index & Tag -->
+            <div class="flex items-center justify-between border-b border-[var(--border)] pb-5">
+              <div class="flex items-baseline gap-3">
+                <span class="tabular-nums text-3xl font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] sm:text-4xl">
+                  {service.number}
+                </span>
+                <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[var(--accent)]">
+                  {service.tag}
+                </span>
+              </div>
+              <span class="h-2.5 w-2.5 border border-[var(--border)] transition-colors group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)]"></span>
+            </div>
+
+            <!-- Title & Description -->
+            <h3 data-i18n={`services.items.${index}.title`} class="mt-7 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-[1.75rem]">
+              {service.title}
+            </h3>
+            <p data-i18n={`services.items.${index}.subtitle`} class="mt-1.5 text-sm font-medium text-[var(--accent)]">
+              {service.subtitle}
+            </p>
+            <p data-i18n={`services.items.${index}.description`} class="mt-5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+              {service.description}
+            </p>
+
+            <!-- Best-For Use-Case Callout -->
+            <div class="mt-5 border-l-2 border-[var(--accent)] bg-[var(--surface)] px-3.5 py-2.5">
+              <p data-i18n="services.bestForLabel" class="text-[10px] font-semibold tracking-[0.18em] uppercase text-[var(--accent)]">
+                {t.bestForLabel}
+              </p>
+              <p data-i18n={`services.items.${index}.bestFor`} class="mt-1 text-xs leading-relaxed text-[var(--ink)] sm:text-[13px]">
+                {service.bestFor}
+              </p>
+            </div>
+          </div>
+
+          <!-- Deliverables -->
+          <div class="mt-8 border-t border-[var(--border)] pt-6">
+            <p data-i18n="services.deliverablesLabel" class="mb-3 text-[10px] font-semibold tracking-[0.22em] uppercase text-[var(--ink-muted)]">
+              {t.deliverablesLabel}
+            </p>
+            <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {service.deliverables.map((item, dIdx) => (
+                <li class="flex items-start gap-2 text-xs leading-snug text-[var(--ink)] sm:text-[13px]">
+                  <span class="mt-1.5 h-1 w-1 shrink-0 bg-[var(--accent)]"></span>
+                  <span data-i18n={`services.items.${index}.deliverables.${dIdx}`}>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
